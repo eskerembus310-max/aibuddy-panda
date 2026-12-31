@@ -27,7 +27,8 @@ import net.minecraft.util.ActionResult;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
-
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -36,12 +37,16 @@ import java.util.UUID;
 public class AIBuddyMod implements ModInitializer {
     public static final String MOD_ID = "aibuddy";
     public static final String PANDA_NAME = "Бамбукод";
-
-    public static final Item AI_CORE = Registry.register(
-            Registries.ITEM,
-            Identifier.of(MOD_ID, "ai_core"),
-            new AICoreItem(new Item.Settings().maxCount(1))
-    );
+public static final RegistryKey<Item> AI_CORE_KEY = RegistryKey.of(
+    RegistryKeys.ITEM,
+    Identifier.of(MOD_ID, "ai_core")
+);
+public static final Item AI_CORE = Registry.register(
+    Registries.ITEM,
+    AI_CORE_KEY,
+    new AICoreItem(new Item.Settings().registryKey(AI_CORE_KEY).maxCount(1))
+);
+    
 
     private static final Map<UUID, UUID> OWNER_TO_PANDA = new HashMap<>();
 
