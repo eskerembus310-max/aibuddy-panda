@@ -61,7 +61,7 @@ public class PandaMenuScreen extends Screen {
         int py = centerY - panelH / 2;
 
         context.fill(px, py, px + panelW, py + panelH, 0xCC12161E);
-        context.drawBorder(px, py, panelW, panelH, 0xFF55FFAA);
+        context.fill(px, py, px + panelW, py + 1, 0xFF55FFAA); context.fill(px, py + panelH - 1, px + panelW, py + panelH, 0xFF55FFAA); context.fill(px, py, px + 1, py + panelH, 0xFF55FFAA); context.fill(px + panelW - 1, py, px + panelW, py + panelH, 0xFF55FFAA);
 
         Text title = Text.literal("[ИИ] ").formatted(Formatting.GREEN, Formatting.BOLD)
                 .append(Text.literal(pandaName).formatted(Formatting.WHITE));
