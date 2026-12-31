@@ -58,7 +58,7 @@ public class AIBuddyClient implements ClientModInitializer {
         int y = h - boxH - 46;
 
         context.fill(x, y, x + boxW, y + boxH, 0xCC10141C);
-        context.drawBorder(x, y, boxW, boxH, 0xFF55FFAA);
+        context.fill(x, y, x + boxW, y + 1, 0xFF55FFAA); context.fill(x, y + boxH - 1, x + boxW, y + boxH, 0xFF55FFAA); context.fill(x, y, x + 1, y + boxH, 0xFF55FFAA); context.fill(x + boxW - 1, y, x + boxW, y + boxH, 0xFF55FFAA);
 
         Text header = Text.literal("[ИИ] ").formatted(Formatting.GREEN, Formatting.BOLD)
                 .append(Text.literal(currentSpeaker).formatted(Formatting.WHITE));
