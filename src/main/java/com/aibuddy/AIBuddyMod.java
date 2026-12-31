@@ -94,7 +94,7 @@ public class AIBuddyMod implements ModInitializer {
     }
 
     public static void summonPanda(ServerPlayerEntity player) {
-        ServerWorld world = player.getServerWorld();
+        ServerWorld world = (ServerWorld) player.getEntityWorld();
         PandaEntity panda = EntityType.PANDA.create(world);
         if (panda != null) {
             double x = player.getX() + 1.8;
@@ -116,7 +116,7 @@ public class AIBuddyMod implements ModInitializer {
 
             world.spawnParticles(ParticleTypes.TOTEM_OF_UNDYING, x, y + 0.8, z, 35, 0.6, 0.6, 0.6, 0.12);
             world.spawnParticles(ParticleTypes.HAPPY_VILLAGER, x, y + 1.0, z, 15, 0.5, 0.5, 0.5, 0.05);
-            world.playSound(null, x, y, z, SoundEvents.ENTITY_PANDA_HAPPY, SoundCategory.NEUTRAL, 1.0f, 1.15f);
+            world.playSound(null, x, y, z, SoundEvents.ENTITY_PANDA_AMBIENT, SoundCategory.NEUTRAL, 1.0f, 1.15f);
             world.playSound(null, x, y, z, SoundEvents.ENTITY_FIREWORK_ROCKET_TWINKLE, SoundCategory.PLAYERS, 0.7f, 1.4f);
 
             sendDialogue(player, PANDA_NAME,
@@ -127,7 +127,7 @@ public class AIBuddyMod implements ModInitializer {
 
     public static void processAIRequest(ServerPlayerEntity player, String prompt) {
         String p = prompt.toLowerCase();
-        ServerWorld world = player.getServerWorld();
+        ServerWorld world = (ServerWorld) player.getEntityWorld();
 
         if (p.contains("меч") || p.contains("клинок") || p.contains("оружие")) {
             ItemStack sword = new ItemStack(Items.NETHERITE_SWORD);
