@@ -32,7 +32,7 @@ public class PandaPayloads {
                 PacketCodecs.STRING, DialoguePayload::speaker,
                 PacketCodecs.STRING, DialoguePayload::text,
                 PacketCodecs.STRING, DialoguePayload::codeLine,
-                PacketCodecs.BOOL, DialoguePayload::speakVoice,
+                PacketCodecs.BOOLEAN, DialoguePayload::speakVoice,
                 DialoguePayload::new
         );
         @Override public Id<? extends CustomPayload> getId() { return ID; }
