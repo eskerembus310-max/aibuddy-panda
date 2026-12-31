@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "aibuddy",
+  "version": "${version}",
+  "name": "AI Panda Buddy v2.1",
+  "description": "Прикольная ИИ-панда Бамбукод! Без лишних знаков § — всё на чистом Formatting, ходит за тобой, открывает меню при ПКМ (Говорить микрофоном / Писать текстом), показывает диалоговое окно на экране как в RPG и отвечает голосом.",
+  "authors": ["Studio Team"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.aibuddy.AIBuddyMod"
+    ],
+    "client": [
+      "com.aibuddy.client.AIBuddyClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
