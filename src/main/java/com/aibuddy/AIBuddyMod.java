@@ -11,6 +11,7 @@ import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.LoreComponent;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.passive.PandaEntity;
+import net.minecraft.entity.SpawnReason;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -65,7 +66,7 @@ public class AIBuddyMod implements ModInitializer {
         });
 
         UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
-            if (!world.isClient && player instanceof ServerPlayerEntity sp && entity instanceof PandaEntity panda) {
+            if (!world.isClient() && player instanceof ServerPlayerEntity sp && entity instanceof PandaEntity panda) {
                 if (panda.getCustomName() != null && panda.getCustomName().getString().contains(PANDA_NAME)) {
                     ServerPlayNetworking.send(sp, new PandaPayloads.OpenMenuPayload(PANDA_NAME));
                     return ActionResult.SUCCESS;
@@ -95,7 +96,7 @@ public class AIBuddyMod implements ModInitializer {
 
     public static void summonPanda(ServerPlayerEntity player) {
         ServerWorld world = (ServerWorld) player.getEntityWorld();
-        PandaEntity panda = EntityType.PANDA.create(world);
+        PandaEntity panda = EntityType.PANDA.create(world, SpawnReason.MOB_SUMMONED);
         if (panda != null) {
             double x = player.getX() + 1.8;
             double y = player.getY() + 0.5;
